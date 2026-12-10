@@ -38,7 +38,7 @@ import existenciaImg from '@/assets/img/existencia.png'
   top: 0;
   left: 0;
   width: 100%;
-  height: 76px; /* mesma altura que usares no padding-top do conteúdo */
+  height: 76px;
   background-color: #4f687d;
   padding: 0 2.5rem;
   box-sizing: border-box;
