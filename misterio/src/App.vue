@@ -12,6 +12,7 @@ import CardPadrao from './components/CardPadrao.vue'
     <main class="conteudo-principal">
       <RouterView />
       <CardPadrao/>
+    </main>
 
     <Footer/>
   </div>

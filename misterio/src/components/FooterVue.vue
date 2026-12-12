@@ -5,56 +5,78 @@ import reddit from '@/assets/img/reddit.png'
 </script>
 
 <template>
-  <footer class="footer">
-    <div class="footer-redes">
-      <!-- Instagram -->
-      <a href="https://instagram.com" target="_blank" rel="noopener">
-        <img :src="insta" alt="Instagram" />
-      </a>
+  <div class="rodape">
+    <div class="faixa"></div>
+    <footer class="footer">
+      <nav class="redes">
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="rede">
+          <img :src="insta" alt="Instagram" />
+        </a>
 
-      <!-- TikTok -->
-      <a href="https://tiktok.com" target="_blank" rel="noopener">
-        <img :src="tiktok" alt="TikTok" />
-      </a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener" class="rede">
+          <img :src="tiktok" alt="TikTok" />
+        </a>
 
-      <!-- Reddit -->
-      <a href="https://reddit.com" target="_blank" rel="noopener">
-        <img :src="reddit" alt="Reddit" />
-      </a>
-    </div>
-  </footer>
+        <a href="https://reddit.com" target="_blank" rel="noopener" class="rede">
+          <img :src="reddit" alt="Reddit" />
+        </a>
+      </nav>
+    </footer>
+  </div>
 </template>
 
 <style scoped>
+.rodape {
+  width: 100%;
+  margin-top: auto;
+}
+
+.faixa {
+  height: 36px;
+  width: 100%;
+  background-color: #938D80;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+  box-sizing: border-box;
+}
+
 .footer {
   width: 100%;
-  background-color: #4f687d;
-  padding: 1.5rem 2rem;
+  background-color: #3b4852;
+  padding: 1.2rem 2rem;
   box-sizing: border-box;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.footer-redes {
+.redes {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 9rem;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 900px;
+  gap: 1.5rem 2rem;
 }
 
-.footer-redes a {
+.rede {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  opacity: 0.85;
-  transition: opacity 0.2s;
+  gap: 0.7rem;
+  color: #f3f4f6;
+  text-decoration: none;
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  font-size: 1rem;
+  opacity: 0.9;
+  transition: opacity 0.2s, transform 0.15s;
 }
 
-.footer-redes a:hover {
+.rede:hover {
   opacity: 1;
+  transform: translateY(-1px);
 }
 
-.footer-redes img {
+.rede img {
   height: 28px;
   width: auto;
   max-width: none;

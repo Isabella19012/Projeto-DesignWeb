@@ -1,6 +1,6 @@
 <script setup>
 import { RouterLink } from 'vue-router'
-import lupaImg from '@/assets/img/lupa.png'
+import logoImg from '@/assets/img/logo.png'
 import perfilImg from '@/assets/img/perfil.png'
 import arquivosImg from '@/assets/img/arquivos.png'
 import forumImg from '@/assets/img/forum.png'
@@ -8,60 +8,110 @@ import existenciaImg from '@/assets/img/existencia.png'
 </script>
 
 <template>
-  <header class="navbar">
-    <nav class="nav-lista">
-      <RouterLink to="/" class="nav-link">
-        <img :src="lupaImg" alt="Início" class="img-lupa" />
+  <header class="header">
+    <div class="barra-superior">
+      <RouterLink to="/" class="logo" aria-label="Início">
+        <img :src="logoImg" alt="D.E.M." />
       </RouterLink>
 
-      <RouterLink to="/perfil" class="nav-link">
-        <img :src="perfilImg" alt="Perfil" />
-      </RouterLink>
+      <nav class="menu">
+        <RouterLink to="/perfil" class="atalho">
+          <img :src="perfilImg" alt="Perfil" />
+        </RouterLink>
 
-      <RouterLink to="/arquivos" class="nav-link">
-        <img :src="arquivosImg" alt="Arquivos" />
-      </RouterLink>
+        <RouterLink to="/arquivos" class="atalho">
+          <img :src="arquivosImg" alt="Arquivos" />
+        </RouterLink>
 
-      <RouterLink to="/forum" class="nav-link">
-        <img :src="forumImg" alt="Fórum" />
-      </RouterLink>
+        <RouterLink to="/forum" class="atalho">
+          <img :src="forumImg" alt="Fórum" />
+        </RouterLink>
 
-      <RouterLink to="/a-existencia" class="nav-link">
-        <img :src="existenciaImg" alt="A existência" />
-      </RouterLink>
-    </nav>
+        <RouterLink to="/a-existencia" class="atalho">
+          <img :src="existenciaImg" alt="A existência" />
+        </RouterLink>
+      </nav>
+    </div>
+
+    <div class="subtitulo">
+      <p>Departamento de Evidências e Mistérios</p>
+    </div>
   </header>
 </template>
-<style>
-.navbar {
+
+<style scoped>
+.header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 76px;
-  background-color: #4f687d;
-  padding: 0 2.5rem;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
   z-index: 100;
 }
 
-.nav-lista {
-  width: 100%;
+.barra-superior {
+  background-color: #969182;
+  padding: 0.7rem 2.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
+  box-sizing: border-box;
 }
 
-.nav-link img {
-  height: 36px;
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 52px;
   width: auto;
-  max-width: none;
   display: block;
 }
 
-.nav-link .img-lupa {
-  height: 90px;
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.atalho {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #36434e;
+  border: 2px solid #aeb6bd;
+  color: #f3f4f6;
+  text-decoration: none;
+  padding: 0.55rem 1.2rem;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.atalho:hover,
+.atalho.router-link-active {
+  background-color: #28333c;
+  transform: translateY(-1px);
+}
+
+.atalho img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.subtitulo {
+  height: 36px;
+  width: 100%;
+  background-color: #3b4852;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+}
+
+.subtitulo p {
+  margin: 0 0 0 2.2rem;
+  padding: 0 6px;
+  color: #f3f4f6;
 }
 </style>
