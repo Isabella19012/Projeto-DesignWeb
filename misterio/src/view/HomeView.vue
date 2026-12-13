@@ -84,10 +84,6 @@ const luas = [[72.5, 5], [40, 30.5], [91, 33.5], [9, 52], [47, 66.5], [71.5, 71.
 </template>
 
 <style scoped>
-.home {
-  margin-top: 5rem;
-}
-
 /* área com a mesma proporção do Figma */
 .mural {
   position: relative;

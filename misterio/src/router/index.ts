@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Home from "@/view/HomeView.vue"
 import Perfil from "@/view/PerfilView.vue"
 import Arquivos from "@/view/ArquivoView.vue"
-import Forum from "@/view/ForumView.vue"
+import Forum from "@/view/RelatosView.vue"
 import Existencia from "@/view/ExistenciaView.vue"
 
 const routes= [

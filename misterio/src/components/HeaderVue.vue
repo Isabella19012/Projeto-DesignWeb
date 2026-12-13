@@ -41,11 +41,12 @@ import existenciaImg from '@/assets/img/existencia.png'
 
 <style scoped>
 .header {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 100;
+
 }
 
 .barra-superior {
