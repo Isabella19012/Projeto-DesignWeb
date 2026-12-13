@@ -1,37 +1,49 @@
-<script setup lang="ts">
+<script setup>
 import clipImg from '@/assets/img/clip.png'
+import cardImg from '@/assets/img/card.png'
 
-defineProps<{
-  comClip?: boolean // se você passar true, mostra o clipe no canto
-  titulo?: string   // opcional, se quiser um cabeçalho padrão
-}>()
+defineProps({
+  comClip: {
+    type: Boolean,
+    default: false
+  },
+  titulo: {
+    type: String,
+    default: ''
+  }
+})
 </script>
 
 <template>
-    <img v-if="comClip" :src="clipImg" alt="" aria-hidden="true" class="clip" />
 
-    <h3 v-if="titulo" class="card-titulo">{{ titulo }}</h3>
-
-    <div class="card-conteudo">
-      <!-- O conteúdo de cada view entra exatamente aqui -->
-      <slot />
-    </div>
 </template>
 
 <style scoped>
+.card {
+  position: relative;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  color: #f3f4f6;
+}
 
 .clip {
   position: absolute;
-  top: -18px;
+  top: -16px;
   left: 16px;
-  width: 32px;
+  width: 30px;
   height: auto;
   pointer-events: none;
 }
 
 .card-titulo {
-  margin-top: 0;
-  margin-bottom: 12px;
-  font-size: 1.2rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.card-conteudo {
+  position: relative;
 }
 </style>
