@@ -5,6 +5,7 @@ export interface Usuario {
   username: string
   nome: string
   senha: string
+  foto?: string // imagem em data URL
   idade: number | null // null = desejo não informar
   nacionalidade: string
   status: string
@@ -40,7 +41,7 @@ function carregar() {
 
 export const useUsuarioStore = defineStore('usuario', () => {
   const contas = ref(carregar())
-  const atual = ref('')
+  const atual = ref(sessionStorage.getItem('dem-atual') ?? '')
   const logado = computed(() => atual.value !== '')
   const conta = computed(() => contas.value[atual.value || 'admin']!)
   const podePublicar = computed(
@@ -51,8 +52,29 @@ export const useUsuarioStore = defineStore('usuario', () => {
   function entrar(username: string, senha: string) {
     const chave = username.trim().replace(/^@/, '').toLowerCase()
     const ok = Object.hasOwn(contas.value, chave) && contas.value[chave]!.senha === senha
-    if (ok) atual.value = chave
+    if (ok) {
+      atual.value = chave
+      sessionStorage.setItem('dem-atual', chave)
+    }
     return ok
+  }
+
+  function sair() {
+    atual.value = ''
+    sessionStorage.removeItem('dem-atual')
+  }
+
+  // devolve a mensagem de erro, ou '' se criou a conta e já entrou
+  function cadastrar(username: string, nome: string, senha: string) {
+    const chave = username.trim().replace(/^@/, '').toLowerCase()
+    if (!/^[a-z][a-z0-9_]{2,19}$/.test(chave))
+      return 'Username: 3 a 20 letras sem acento, números ou _, começando por letra.'
+    if (Object.hasOwn(contas.value, chave)) return 'Esse username já existe.'
+    if (!nome.trim() || senha.length < 4) return 'Preencha o nome e use uma senha com 4 ou mais caracteres.'
+    contas.value[chave] = { ...nova(chave, nome.trim(), 'Recruta'), senha }
+    gravar()
+    entrar(chave, senha)
+    return ''
   }
 
   function salvar(dados: Usuario) {
@@ -62,6 +84,18 @@ export const useUsuarioStore = defineStore('usuario', () => {
     Object.assign(conta.value, { nome, senha, idade, nacionalidade, status, bio })
     gravar()
     return ''
+  }
+
+  function trocarFoto(foto: string) {
+    conta.value.foto = foto
+    gravar()
+  }
+
+  // dados que outras pessoas podem ver (sem senha e sem listas)
+  function perfilPublico(username: string) {
+    if (!Object.hasOwn(contas.value, username)) return null
+    const { nome, foto, idade, nacionalidade, status, bio } = contas.value[username]!
+    return { username, nome, foto, idade, nacionalidade, status, bio }
   }
 
   function marcar(campo: 'favoritos' | 'bloqueados' | 'salvos' | 'ocultos', id: string) {
@@ -75,5 +109,5 @@ export const useUsuarioStore = defineStore('usuario', () => {
     gravar()
   }
 
-  return { conta, logado, podePublicar, entrar, salvar, marcar, desbloquearTodos }
+  return { conta, logado, podePublicar, entrar, sair, cadastrar, salvar, trocarFoto, perfilPublico, marcar, desbloquearTodos }
 })

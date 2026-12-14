@@ -4,6 +4,7 @@ import Perfil from "@/view/PerfilView.vue"
 import Arquivos from "@/view/ArquivoView.vue"
 import Forum from "@/view/RelatosView.vue"
 import Existencia from "@/view/ExistenciaView.vue"
+import PerfilPublico from "@/view/PerfilPublicoView.vue"
 
 const routes= [
   {
@@ -30,6 +31,11 @@ const routes= [
   path: '/a-existencia',
   name: "Existencia",
   component:Existencia    
+  },
+  {
+  path: '/usuario/:username',
+  name: "PerfilPublico",
+  component:PerfilPublico    
   }
 ] 
 

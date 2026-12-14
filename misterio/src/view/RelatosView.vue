@@ -27,6 +27,8 @@ function fechar(r: Relato) {
     else usuario.marcar('ocultos', r.id)
   })
 }
+const perfilDe = (nome: string) =>
+  usuario.logado && nome === usuario.conta.username ? '/perfil' : `/usuario/${nome}`
 function quando(data: number) {
   const h = Math.floor((Date.now() - data) / 3600000)
   return h < 1 ? 'agora há pouco' : `há ${h} h`
@@ -62,7 +64,7 @@ function comentar(r: Relato) {
     <template v-else>
       <article v-for="r in visiveis" :key="r.id" class="relato">
         <div class="card">
-          <p>@{{ r.autor }} – postado {{ quando(r.criadoEm) }}</p>
+          <p><RouterLink :to="perfilDe(r.autor)">@{{ r.autor }}</RouterLink> – postado {{ quando(r.criadoEm) }}</p>
           <h2>{{ r.titulo }}</h2>
           <p class="caixa">{{ r.descricao }}</p>
         </div>
@@ -89,7 +91,7 @@ function comentar(r: Relato) {
 
         <div class="comentarios">
           <div v-for="(c, i) in r.comentarios" :key="i" class="card comentario">
-            <p>@{{ c.autor }}:</p>
+            <p><RouterLink :to="perfilDe(c.autor)">@{{ c.autor }}</RouterLink>:</p>
             <p class="caixa">{{ c.texto }}</p>
           </div>
           <form v-if="comentando === r.id" class="card comentario" @submit.prevent="comentar(r)">
@@ -125,6 +127,7 @@ input::placeholder, textarea::placeholder { color: #fff; }
 .comentarios { display: grid; gap: 12px; align-content: start; min-width: 0; }
 .novo { max-width: 540px; margin: 0 auto; }
 .publicar { background: #4d483f; border-radius: 10px; padding: 8px; }
+a { color: inherit; }
 @media (max-width: 700px) {
   .relato { grid-template-columns: 1fr auto; }
   .comentarios { grid-column: 1 / -1; }

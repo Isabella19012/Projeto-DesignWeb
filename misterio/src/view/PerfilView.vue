@@ -44,6 +44,29 @@ function alternar(nova: Aba) {
   aba.value = aba.value === nova ? 'perfil' : nova
 }
 
+// diminui a foto antes de salvar, para caber no navegador
+async function escolherFoto(evento: Event) {
+  const arquivo = (evento.target as HTMLInputElement).files?.[0]
+  if (!arquivo) return
+  try {
+    const imagem = await createImageBitmap(arquivo)
+    const lado = Math.min(imagem.width, imagem.height)
+    const tela = document.createElement('canvas')
+    tela.width = tela.height = 256
+    tela.getContext('2d')!.drawImage(imagem, (imagem.width - lado) / 2, (imagem.height - lado) / 2,
+      lado, lado, 0, 0, 256, 256)
+    store.trocarFoto(tela.toDataURL('image/jpeg', 0.85))
+  } catch {
+    aviso.value = 'Não deu para usar essa imagem.'
+  }
+}
+
+function sair() {
+  aba.value = 'perfil'
+  aviso.value = ''
+  store.sair()
+}
+
 function salvar() {
   aviso.value = store.salvar({ ...form }) || 'Dados salvos!'
   if (aviso.value === 'Dados salvos!') Object.assign(form, store.conta)
@@ -58,17 +81,20 @@ function salvar() {
     <div class="perfil">
       <div class="lado">
         <div class="foto">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
+          <img v-if="store.conta.foto" :src="store.conta.foto" alt="Foto de perfil" />
+          <svg v-else viewBox="0 0 100 100" aria-hidden="true">
             <circle cx="50" cy="42" r="17" />
             <path d="M17 100 C17 54 83 54 83 100" />
           </svg>
         </div>
         <p>@{{ store.conta.username }}</p>
+        <label class="trocar">Trocar foto <input type="file" accept="image/*" hidden @change="escolherFoto" /></label>
         <nav>
           <template v-for="(nome, chave) in titulos" :key="chave">
             <button v-if="chave !== 'arquivos' || store.podePublicar" type="button"
               :class="{ ativo: aba === chave }" @click="alternar(chave)">{{ nome }}</button>
           </template>
+          <button type="button" class="sair" @click="sair">Sair</button>
         </nav>
       </div>
 
@@ -134,6 +160,9 @@ input, select, textarea { width: 100%; box-sizing: border-box; background: #e0e0
 label { display: grid; gap: 4px; min-width: 0; }
 textarea { resize: vertical; }
 input[readonly] { opacity: 0.6; cursor: not-allowed; }
+.foto img { display: block; width: 100%; }
+.trocar { cursor: pointer; text-decoration: underline; }
+button.sair { background: #7a3b36; }
 @media (max-width: 800px) {
   .perfil, .dados { grid-template-columns: 1fr; }
   .lado { width: 200px; margin: 0 auto; }
