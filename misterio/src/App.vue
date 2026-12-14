@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { RouterView } from 'vue-router'
 import Header from './components/HeaderVue.vue'
 import Footer from './components/FooterVue.vue'

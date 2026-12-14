@@ -1,7 +1,7 @@
 <script setup>
-import insta from '@/assets/img/insta.png'
-import tiktok from '@/assets/img/tiktok.png'
-import reddit from '@/assets/img/reddit.png'
+import insta from '@/assets/img/redes_sociais/insta.png'
+import tiktok from '@/assets/img/redes_sociais/tiktok.png'
+import reddit from '@/assets/img/redes_sociais/reddit.png'
 </script>
 
 <template>

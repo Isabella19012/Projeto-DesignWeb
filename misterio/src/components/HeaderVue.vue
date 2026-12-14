@@ -1,10 +1,10 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import logoImg from '@/assets/img/logo.png'
-import perfilImg from '@/assets/img/perfil.png'
-import arquivosImg from '@/assets/img/arquivos.png'
-import forumImg from '@/assets/img/forum.png'
-import existenciaImg from '@/assets/img/existencia.png'
+import perfilImg from '@/assets/img/header/perfil.png'
+import arquivosImg from '@/assets/img/header/arquivos.png'
+import forumImg from '@/assets/img/header/forum.png'
+import existenciaImg from '@/assets/img/header/existencia.png'
 </script>
 
 <template>

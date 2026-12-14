@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import QuadroCard from '@/components/QuadroCard.vue'
-import clip from '@/assets/img/clip.png'
-import lupa from '@/assets/img/lupa.png'
+import clip from '@/assets/img/detalhes/clip.png'
+import lupa from '@/assets/img/detalhes/lupa.png'
 
 const nomes = {
   feliz: 'feliz.png',
